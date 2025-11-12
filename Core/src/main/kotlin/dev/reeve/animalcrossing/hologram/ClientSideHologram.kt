@@ -3,10 +3,10 @@ package dev.reeve.animalcrossing.hologram
 import com.okkero.skedule.schedule
 import dev.reeve.animalcrossing.AnimalCrossing
 import dev.reeve.animalcrossing.MainMenuManager
-import net.minecraft.server.v1_15_R1.PacketPlayOutEntityDestroy
+import net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket
 import org.bukkit.Bukkit
 import org.bukkit.Location
-import org.bukkit.craftbukkit.v1_15_R1.entity.CraftPlayer
+import org.bukkit.craftbukkit.v1_21_R3.entity.CraftPlayer
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.player.PlayerInteractAtEntityEvent
@@ -57,6 +57,6 @@ class ClientSideHologram(
 
     fun deletePlayer(player: Player) {
         if (player.uniqueId != this.player.uniqueId)
-            (player as CraftPlayer).handle.playerConnection.sendPacket(PacketPlayOutEntityDestroy(armorStand.entityId))
+            (player as CraftPlayer).handle.connection.send(ClientboundRemoveEntitiesPacket(armorStand.entityId))
     }
 }

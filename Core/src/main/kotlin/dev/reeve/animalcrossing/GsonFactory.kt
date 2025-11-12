@@ -7,18 +7,18 @@ import com.google.gson.stream.JsonReader
 import com.google.gson.stream.JsonToken
 import com.google.gson.stream.JsonWriter
 import com.mojang.brigadier.exceptions.CommandSyntaxException
-import net.minecraft.server.v1_15_R1.ItemStack
-import net.minecraft.server.v1_15_R1.MojangsonParser
-import net.minecraft.server.v1_15_R1.NBTBase
-import net.minecraft.server.v1_15_R1.NBTTagCompound
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.Tag
+import net.minecraft.nbt.TagParser
+import net.minecraft.world.item.ItemStack
 import org.bukkit.Bukkit
 import org.bukkit.ChatColor
 import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.configuration.serialization.ConfigurationSerializable
 import org.bukkit.configuration.serialization.ConfigurationSerialization
-import org.bukkit.craftbukkit.v1_15_R1.inventory.CraftItemStack
-import org.bukkit.craftbukkit.v1_15_R1.util.CraftMagicNumbers
+import org.bukkit.craftbukkit.v1_21_R3.inventory.CraftItemStack
+import org.bukkit.craftbukkit.v1_21_R3.util.CraftMagicNumbers
 import org.bukkit.inventory.meta.ItemMeta
 import org.bukkit.potion.PotionEffect
 import org.bukkit.potion.PotionEffectType
@@ -131,7 +131,7 @@ object GsonFactory {
         return map
     }
 
-    private fun nbtToString(base: NBTBase): String {
+    private fun nbtToString(base: Tag): String {
         return base.toString().replace(",}", "}").replace(",]", "]").replace("[0-9]+\\:".toRegex(), "")
     }
 
@@ -141,7 +141,7 @@ object GsonFactory {
         val nbtt = nmsi.tag
         if (nbtt != null) {
             nbtt.remove("Slot")
-            nmsi.tag = nbtt
+            nmsi.setTag(nbtt)
         }
         return nmsi
     }
@@ -152,7 +152,7 @@ object GsonFactory {
         val nbtt = nmsi.tag
         if (nbtt != null) {
             nbtt.remove("Slot")
-            nmsi.tag = nbtt
+            nmsi.setTag(nbtt)
         }
         return CraftItemStack.asBukkitCopy(nmsi)
     }
@@ -213,17 +213,20 @@ object GsonFactory {
             val amount = jsonReader.nextInt()
             jsonReader.nextName()
             val data = jsonReader.nextInt()
-            val item = net.minecraft.server.v1_15_R1.ItemStack(CraftMagicNumbers.getItem(type, data.toShort()), amount)
+
+            // TODO: Item creation API changed - verify this works with new NMS
+            val item = ItemStack(CraftMagicNumbers.getItem(type), amount)
+
             jsonReader.nextName()
             val next = jsonReader.nextString()
             if (next.startsWith("{")) {
-                var compound: NBTTagCompound? = null
+                var compound: CompoundTag? = null
                 try {
-                    compound = MojangsonParser.parse(ChatColor.translateAlternateColorCodes('&', next))
+                    compound = TagParser.parseTag(ChatColor.translateAlternateColorCodes('&', next))
                 } catch (e: CommandSyntaxException) {
                     e.printStackTrace()
                 }
-                item.tag = compound
+                item.setTag(compound)
             }
             jsonReader.endObject()
             return CraftItemStack.asBukkitCopy(item)

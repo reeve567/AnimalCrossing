@@ -16,7 +16,7 @@ class HoleHandler : Listener {
 	@EventHandler
 	fun onDig(e: BlockBreakEvent) {
 		if (e.player.gameMode != GameMode.CREATIVE) {
-			if (e.block.type == Material.GRASS_BLOCK && e.player.itemInHand.isShovel()) {
+			if (e.block.type == Material.GRASS_BLOCK && e.player.inventory.itemInMainHand.isShovel()) {
 				e.isDropItems = false
 			} else {
 				e.isCancelled = true
@@ -29,7 +29,7 @@ class HoleHandler : Listener {
 		if (e.action == Action.RIGHT_CLICK_BLOCK) {
 			if (e.clickedBlock?.type == Material.DIRT) {
 				if (e.blockFace == BlockFace.UP) {
-					if (e.player.itemInHand.isShovel()) {
+					if (e.player.inventory.itemInMainHand.isShovel()) {
 						e.clickedBlock!!
 								.world
 								.playSound(e.clickedBlock!!.location, Sound.BLOCK_GRASS_PLACE, 1f, 1f)
