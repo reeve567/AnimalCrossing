@@ -2,12 +2,11 @@ package dev.reeve.animalcrossing
 
 import com.google.gson.GsonBuilder
 import com.mojang.util.UUIDTypeAdapter
-import net.minecraft.server.v1_15_R1.Tuple
 import org.bukkit.Bukkit
 import org.bukkit.command.Command
 import org.bukkit.command.CommandExecutor
 import org.bukkit.command.CommandSender
-import org.bukkit.craftbukkit.v1_15_R1.entity.CraftPlayer
+import org.bukkit.craftbukkit.v1_21_R3.entity.CraftPlayer
 import org.bukkit.entity.Player
 import java.io.BufferedReader
 import java.io.File

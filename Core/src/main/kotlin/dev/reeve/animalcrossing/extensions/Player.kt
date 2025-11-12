@@ -7,11 +7,12 @@ import dev.reeve.animalcrossing.Tools
 import dev.reeve.animalcrossing.dsl.clickableItem
 import dev.reeve.animalcrossing.dsl.item
 import dev.reeve.animalcrossing.dsl.itemMeta
-import net.minecraft.server.v1_15_R1.PacketPlayOutWorldBorder
-import net.minecraft.server.v1_15_R1.WorldBorder
+import net.minecraft.network.protocol.game.ClientboundSetBorderCenterPacket
+import net.minecraft.network.protocol.game.ClientboundSetBorderSizePacket
+import net.minecraft.world.level.border.WorldBorder
 import org.bukkit.Material
-import org.bukkit.craftbukkit.v1_15_R1.CraftWorld
-import org.bukkit.craftbukkit.v1_15_R1.entity.CraftPlayer
+import org.bukkit.craftbukkit.v1_21_R3.CraftWorld
+import org.bukkit.craftbukkit.v1_21_R3.entity.CraftPlayer
 import org.bukkit.entity.ArmorStand
 import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Player
@@ -100,11 +101,9 @@ fun Player.isInMainMenuMode(): Boolean {
 fun Player.setWorldBorders(size: Double, location: PlayerLocation) {
     val worldBorder = WorldBorder()
     worldBorder.setCenter(location.x + 0.5, location.z + 0.5)
-    worldBorder.size = size
-    worldBorder.world = (world as CraftWorld).handle
-
-    val border = PacketPlayOutWorldBorder(worldBorder, PacketPlayOutWorldBorder.EnumWorldBorderAction.INITIALIZE)
+    worldBorder.setSize(size)
 
     this as CraftPlayer
-    handle.playerConnection.sendPacket(border)
+    handle.connection.send(ClientboundSetBorderCenterPacket(worldBorder))
+    handle.connection.send(ClientboundSetBorderSizePacket(worldBorder))
 }

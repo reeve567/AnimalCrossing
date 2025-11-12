@@ -13,7 +13,7 @@ dependencies {
     implementation("com.okkero.skedule:skedule:1.2.6")
     compileOnly(project(":Generator"))
     compileOnly(project(":Utility"))
-    compileOnly("org.spigotmc:spigot-api:1.15.2-R0.1-SNAPSHOT")
-    compileOnly("org.bukkit:craftbukkit:1.15.2-R0.1-SNAPSHOT")
-    compile("junit:junit:4.13")
+    compileOnly("org.spigotmc:spigot-api:1.21.4-R0.1-SNAPSHOT")
+    compileOnly("org.bukkit:craftbukkit:1.21.4-R0.1-SNAPSHOT")
+    testImplementation("junit:junit:4.13.2")
 }

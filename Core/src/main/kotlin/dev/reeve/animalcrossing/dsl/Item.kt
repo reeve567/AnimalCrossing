@@ -6,7 +6,7 @@ import dev.reeve.animalcrossing.AnimalCrossing
 import org.bukkit.Bukkit
 import org.bukkit.Material
 import org.bukkit.NamespacedKey
-import org.bukkit.craftbukkit.v1_15_R1.inventory.CraftItemStack
+import org.bukkit.craftbukkit.v1_21_R3.inventory.CraftItemStack
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
@@ -92,10 +92,10 @@ fun skull(value: String): ItemStack {
 
 fun itemNms(
     material: Material,
-    block: net.minecraft.server.v1_15_R1.ItemStack.() -> Unit
-): net.minecraft.server.v1_15_R1.ItemStack = CraftItemStack.asNMSCopy(ItemStack(material)).apply(block)
+    block: net.minecraft.world.item.ItemStack.() -> Unit
+): net.minecraft.world.item.ItemStack = CraftItemStack.asNMSCopy(ItemStack(material)).apply(block)
 
-fun itemNmsBukkit(material: Material, block: net.minecraft.server.v1_15_R1.ItemStack.() -> Unit): ItemStack =
+fun itemNmsBukkit(material: Material, block: net.minecraft.world.item.ItemStack.() -> Unit): ItemStack =
     CraftItemStack.asBukkitCopy(itemNms(material, block))
 
 fun ItemStack.itemMeta(block: ItemMeta.() -> Unit): ItemMeta {
@@ -104,7 +104,7 @@ fun ItemStack.itemMeta(block: ItemMeta.() -> Unit): ItemMeta {
     return itemMeta!!
 }
 
-fun ItemStack.nms(block: net.minecraft.server.v1_15_R1.ItemStack.() -> Unit): ItemStack {
+fun ItemStack.nms(block: net.minecraft.world.item.ItemStack.() -> Unit): ItemStack {
     val stack = CraftItemStack.asNMSCopy(this)
     stack.apply(block)
     return CraftItemStack.asBukkitCopy(stack)
